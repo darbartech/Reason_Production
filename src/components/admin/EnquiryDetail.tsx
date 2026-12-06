@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { toast } from "sonner";
 import { ArrowLeft, Mail, MessageCircle, Phone } from "lucide-react";
 import { api, ApiError, Enquiry, EnquiryDetailData, Meta } from "@/lib/admin/api";
@@ -67,7 +68,7 @@ export default function EnquiryDetail() {
     return (
       <div className={`${card} p-8 text-center`}>
         <div className="text-sm text-primary mb-4">{error}</div>
-        <a href="/admin/enquiries" className="text-sm font-medium text-accent hover:underline">Back to enquiries</a>
+        <Link href="/admin/enquiries" className="text-sm font-medium text-accent hover:underline">Back to enquiries</Link>
       </div>
     );
   }
@@ -116,9 +117,9 @@ export default function EnquiryDetail() {
 
   return (
     <div className="space-y-4">
-      <a href="/admin/enquiries" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+      <Link href="/admin/enquiries" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
         <ArrowLeft size={14} /> All enquiries
-      </a>
+      </Link>
 
       <div className={`${card} p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4`}>
         <div>

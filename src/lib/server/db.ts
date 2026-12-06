@@ -13,10 +13,9 @@ function sslOption(): PoolConfig['ssl'] {
   if (ca) {
     return { rejectUnauthorized: true, ca };
   }
-  // Encrypted, but the server certificate is not verified. Set DATABASE_CA_CERT
-  // (the provider's CA) if the database host is not on a trusted network path.
-  console.warn('[db] DATABASE_SSL is on without DATABASE_CA_CERT; certificate verification is disabled.');
-  return { rejectUnauthorized: false };
+  // Use Node's trusted CA store by default; set DATABASE_CA_CERT when the provider
+  // uses a private CA. Never disable certificate verification for production traffic.
+  return { rejectUnauthorized: true };
 }
 
 function assertConfigured() {
@@ -40,10 +39,8 @@ export function getPool(): Pool {
     globalThis.__reasonsPool = new Pool({
       connectionString: process.env.DATABASE_URL,
       ssl: sslOption(),
-      // One connection per warm container: platforms scale out by starting more of them,
-      // and a transaction-mode pooler has a small connection budget. node-postgres sends
-      // unnamed statements, so it does not need prepared-statement caching to be disabled.
-      max: 1,
+      // Configurable pool size: defaults to 10 on standalone servers, or 1 on serverless.
+      max: Number(process.env.DATABASE_POOL_MAX) || (process.env.VERCEL ? 1 : 10),
       idleTimeoutMillis: 30_000,
       connectionTimeoutMillis: 5_000,
       application_name: 'reasons-site',

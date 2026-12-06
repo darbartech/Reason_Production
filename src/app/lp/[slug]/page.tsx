@@ -15,8 +15,9 @@ export function generateStaticParams() {
   return landingPages.map((page) => ({ slug: page.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const page = getLandingPage(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const page = getLandingPage(slug);
   if (!page) return {};
 
   return buildMetadata({
@@ -37,8 +38,9 @@ const mapsDirections = `https://www.google.com/maps/dir/?api=1&destination=${enc
   `${company.address.street}, ${company.address.city}, ${company.address.country}`
 )}`;
 
-export default function LandingPage({ params }: { params: { slug: string } }) {
-  const page = getLandingPage(params.slug);
+export default async function LandingPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const page = getLandingPage(slug);
   if (!page) notFound();
 
   return (

@@ -17,6 +17,8 @@ const timeFormat = new Intl.DateTimeFormat("en-GB", {
 });
 
 export default function Events() {
+  // This server component filters against the current time when rendered.
+  // eslint-disable-next-line react-hooks/purity
   const now = Date.now();
   const upcoming = events
     .filter((event) => {

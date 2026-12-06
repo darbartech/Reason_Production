@@ -10,14 +10,20 @@ export const currentStaffUser = cache(async (): Promise<StaffUser | null> => {
   return getUserByToken(store.get(SESSION_COOKIE)?.value);
 });
 
-export async function requireStaffUser() {
+export async function requireStaffUser(): Promise<StaffUser> {
   const user = await currentStaffUser();
-  if (!user) redirect('/admin/login');
+  if (!user) {
+    redirect('/admin/login');
+    throw new Error('Unauthorized');
+  }
   return user;
 }
 
-export async function requireAdminStaff() {
+export async function requireAdminStaff(): Promise<StaffUser> {
   const user = await requireStaffUser();
-  if (user.role !== 'ADMIN') redirect('/admin');
+  if (user.role !== 'ADMIN') {
+    redirect('/admin');
+    throw new Error('Forbidden');
+  }
   return user;
 }

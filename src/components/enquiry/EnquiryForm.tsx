@@ -86,6 +86,8 @@ const EnquiryForm = ({ sourcePage: propSource }: EnquiryFormProps) => {
   useEffect(() => {
     const merged = { ...captureUtm() };
     if (propSource) merged.sourcePage = propSource;
+    // Capture browser-only attribution after mount for subsequent submissions.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMeta(merged);
     (Object.keys(merged) as (keyof EnquiryFormData)[]).forEach((key) => {
       const value = merged[key];

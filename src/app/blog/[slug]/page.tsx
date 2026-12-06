@@ -11,7 +11,7 @@ import { company } from "@/lib/company";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 interface BlogPostPageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 const findPost = (slug: string) => blogPosts.find((post) => post.slug === slug);
@@ -20,8 +20,9 @@ export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
 
-export function generateMetadata({ params }: BlogPostPageProps): Metadata {
-  const post = findPost(params.slug);
+export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = findPost(slug);
   if (!post) return {};
 
   const url = `${company.url}/blog/${post.slug}`;
@@ -49,10 +50,14 @@ export function generateMetadata({ params }: BlogPostPageProps): Metadata {
   };
 }
 
-const BlogPostPage = ({ params }: BlogPostPageProps) => {
-  const post = findPost(params.slug);
+const BlogPostPage = async ({ params }: BlogPostPageProps) => {
+  const { slug } = await params;
+  const post = findPost(slug);
 
-  if (!post) notFound();
+  if (!post) {
+    notFound();
+    return null;
+  }
 
   const url = `${company.url}/blog/${post.slug}`;
   const content = sanitizeBlogContent(post.content);

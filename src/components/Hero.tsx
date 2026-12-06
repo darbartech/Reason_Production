@@ -50,7 +50,7 @@ export default function Hero() {
             <p className="mt-6 text-sm text-white/70">{trustParts.join(" · ")}</p>
           </div>
 
-          <div className="hidden lg:col-span-4 lg:col-start-9 lg:block">
+          <div className="hidden lg:col-span-5 lg:col-start-8 lg:block">
             <CallbackCard compact />
           </div>
         </div>

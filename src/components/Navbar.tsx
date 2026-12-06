@@ -107,6 +107,8 @@ const Navbar = () => {
   }, [isOpen]);
 
   useEffect(() => {
+    // A route change should close the navigation drawer and dropdown.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsOpen(false);
     setOpenMenu(null);
   }, [pathname]);

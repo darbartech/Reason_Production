@@ -12,14 +12,12 @@ if (SESSION_HOURS !== SESSION_HOURS_RAW) {
   console.warn('[auth] ADMIN_SESSION_HOURS must be between 1 and 168; using 12.');
 }
 
-// CSRF tokens are derived from the session token, so they survive restarts and need no storage.
-// Without SESSION_SECRET a per-boot key is used, which invalidates tokens on every restart.
-const SESSION_SECRET = process.env.SESSION_SECRET || randomBytes(32).toString('hex');
-if (!process.env.SESSION_SECRET && process.env.NODE_ENV === 'production') {
-  console.error(
-    '[auth] SESSION_SECRET is not set. Set a stable random value (openssl rand -hex 32) or every restart invalidates admin CSRF tokens and forces re-login.'
-  );
+// CSRF tokens are derived from the stable secret and session token, so they survive restarts.
+const configuredSecret = process.env.SESSION_SECRET;
+if (process.env.NODE_ENV === 'production' && (!configuredSecret || configuredSecret.length < 32)) {
+  throw new Error('[auth] Production requires SESSION_SECRET with at least 32 characters. Generate one with: openssl rand -hex 32');
 }
+const SESSION_SECRET = configuredSecret || randomBytes(32).toString('hex');
 const CSRF_KEY = createHmac('sha256', SESSION_SECRET).update('reason-admin-csrf').digest();
 
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');

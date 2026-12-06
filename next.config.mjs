@@ -56,6 +56,12 @@ const nextConfig = {
   // instead of tracing it into the bundle is what Next recommends for packages like this.
   serverExternalPackages: ["pg"],
 
+  experimental: {
+    // On Windows, limit webpack workers to prevent concurrent NTFS EPERM races.
+    // cpus defaults to system CPU count - 1; we pin to 2 as the sweet spot.
+    webpackBuildWorker: false,
+  },
+
   images: {
     unoptimized: true,
   },

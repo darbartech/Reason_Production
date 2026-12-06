@@ -50,6 +50,8 @@ function UsersPanel() {
   }, []);
 
   useEffect(() => {
+    // Loading is asynchronous and updates this panel when the request completes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 

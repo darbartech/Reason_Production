@@ -41,6 +41,8 @@ export default function AdminEnquiriesPage() {
 
   useEffect(() => {
     const init = readUrl();
+    // URL state is only available on the client and hydrates the initial filters.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFilters(init.filters);
     setPage(init.page);
     api<Meta>("/meta").then(setMeta).catch(() => {});
@@ -51,6 +53,8 @@ export default function AdminEnquiriesPage() {
     const q = toQuery(filters, page);
     window.history.replaceState(null, "", `/admin/enquiries${q ? `?${q}` : ""}`);
     const mine = ++reqId.current;
+    // This effect starts a debounced request and reflects its pending state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     const t = setTimeout(() => {
       api<ListResponse>(`/enquiries${q ? `?${q}` : ""}`)
@@ -72,33 +76,39 @@ export default function AdminEnquiriesPage() {
           <EnquiryFilters filters={filters} meta={meta} onChange={(f) => { setFilters(f); setPage(1); }} />
         )}
 
-        {error && <div className="rounded-md border border-crimson/30 bg-crimson/5 px-4 py-3 text-sm text-crimson">{error}</div>}
+        {error && (
+          <div className="rounded-xl border border-rose-200 bg-rose-50/80 px-4 py-3 text-sm font-medium text-rose-800 shadow-xs">
+            {error}
+          </div>
+        )}
 
         {list && (
           <>
-            <div className="flex items-center justify-between text-sm text-brand-text-muted">
-              <div>{loading ? "Updating…" : list.total ? `Showing ${from}–${to} of ${list.total}` : "0 results"}</div>
+            <div className="flex items-center justify-between text-xs font-medium text-slate-500 px-1">
+              <div>{loading ? "Searching leads…" : list.total ? `Showing ${from}–${to} of ${list.total} enquiries` : "0 results"}</div>
             </div>
             <EnquiryTable
               rows={list.enquiries}
               emptyText={hasFilters ? "No enquiries match these filters." : "No enquiries yet. New submissions from the website will appear here."}
             />
             {list.totalPages > 1 && (
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between pt-2">
                 <button
                   onClick={() => setPage((p) => Math.max(p - 1, 1))}
                   disabled={list.page <= 1}
-                  className="rounded-md border border-brand-border bg-white px-3 py-1.5 text-sm font-medium text-primary hover:bg-primary-50 disabled:opacity-50"
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition-colors shadow-xs cursor-pointer"
                 >
-                  Previous
+                  Previous Page
                 </button>
-                <div className="text-sm text-brand-text-muted">Page {list.page} of {list.totalPages}</div>
+                <div className="text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
+                  Page {list.page} of {list.totalPages}
+                </div>
                 <button
                   onClick={() => setPage((p) => Math.min(p + 1, list.totalPages))}
                   disabled={list.page >= list.totalPages}
-                  className="rounded-md border border-brand-border bg-white px-3 py-1.5 text-sm font-medium text-primary hover:bg-primary-50 disabled:opacity-50"
+                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition-colors shadow-xs cursor-pointer"
                 >
-                  Next
+                  Next Page
                 </button>
               </div>
             )}

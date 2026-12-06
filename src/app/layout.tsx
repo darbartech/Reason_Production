@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "@/styles/globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -10,18 +10,16 @@ import Schema from "@/components/Schema";
 import { Toaster } from "sonner";
 import { company } from "@/lib/company";
 
-const heading = Newsreader({
-  subsets: ["latin"],
-  display: "swap",
+const heading = localFont({
+  src: "../fonts/NewsreaderDisplay.ttf",
   variable: "--font-heading",
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+  display: "swap",
 });
 
-const body = Hanken_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
+const body = localFont({
+  src: "../fonts/HankenGrotesk.ttf",
   variable: "--font-body",
+  display: "swap",
 });
 
 export const metadata: Metadata = {

@@ -10,6 +10,8 @@ const ThankYouClient = () => {
 
   useEffect(() => {
     const ref = new URLSearchParams(window.location.search).get("ref");
+    // The query string is only available in the browser after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (ref) setReference(ref);
   }, []);
 
