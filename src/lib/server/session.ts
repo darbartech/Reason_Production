@@ -12,18 +12,23 @@ if (SESSION_HOURS !== SESSION_HOURS_RAW) {
   console.warn('[auth] ADMIN_SESSION_HOURS must be between 1 and 168; using 12.');
 }
 
-// CSRF tokens are derived from the stable secret and session token, so they survive restarts.
-const configuredSecret = process.env.SESSION_SECRET;
-if (process.env.NODE_ENV === 'production' && (!configuredSecret || configuredSecret.length < 32)) {
-  throw new Error('[auth] Production requires SESSION_SECRET with at least 32 characters. Generate one with: openssl rand -hex 32');
+// Resolve the secret only when CSRF work is performed. This lets Next.js inspect
+// API route modules during `next build` without treating build-time configuration
+// as runtime configuration; production auth still fails closed on actual use.
+const DEVELOPMENT_SESSION_SECRET = randomBytes(32).toString('hex');
+function csrfKey() {
+  const configuredSecret = process.env.SESSION_SECRET;
+  if (process.env.NODE_ENV === 'production' && (!configuredSecret || configuredSecret.length < 32)) {
+    throw new Error('[auth] Production requires SESSION_SECRET with at least 32 characters. Generate one with: openssl rand -hex 32');
+  }
+  const secret = configuredSecret || DEVELOPMENT_SESSION_SECRET;
+  return createHmac('sha256', secret).update('reason-admin-csrf').digest();
 }
-const SESSION_SECRET = configuredSecret || randomBytes(32).toString('hex');
-const CSRF_KEY = createHmac('sha256', SESSION_SECRET).update('reason-admin-csrf').digest();
 
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 
 export function issueCsrfToken(tokenHash: string) {
-  return createHmac('sha256', CSRF_KEY).update(tokenHash).digest('hex');
+  return createHmac('sha256', csrfKey()).update(tokenHash).digest('hex');
 }
 
 export function verifyCsrfToken(tokenHash: string, providedToken: unknown) {
@@ -34,9 +39,10 @@ export function verifyCsrfToken(tokenHash: string, providedToken: unknown) {
 }
 
 function cookieSecure() {
+  if (process.env.NODE_ENV === 'production') return true;
   const v = process.env.COOKIE_SECURE;
   if (v !== undefined && v !== '') return String(v).toLowerCase() === 'true';
-  return process.env.NODE_ENV === 'production';
+  return false;
 }
 
 export function sessionCookie(token: string, maxAgeSec: number) {

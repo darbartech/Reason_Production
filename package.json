@@ -12,6 +12,7 @@
     "start:raw": "next start",
     "lint": "node scripts/lint.mjs",
     "typecheck": "tsc --noEmit",
+    "test:e2e": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-api-e2e.mjs",
     "db:migrate": "node scripts/migrate.mjs",
     "db:export": "node scripts/export-db.mjs",
     "admin:create": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/create-admin.mjs"

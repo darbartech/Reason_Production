@@ -3,7 +3,7 @@ import { query, tx } from '@/lib/server/db';
 import { FORM } from '@/lib/server/constants';
 import { isAllowedPublicOrigin, json, readJsonBody, clientIp } from '@/lib/server/http';
 import { rateLimit } from '@/lib/server/rate-limit';
-import { verifyTurnstile } from '@/lib/server/turnstile';
+import { configuredTurnstileHostnames, verifyTurnstile } from '@/lib/server/turnstile';
 
 export const dynamic = 'force-dynamic';
 
@@ -70,13 +70,23 @@ export async function POST(req: Request) {
     return json({ success: true }, 201);
   }
 
-  if (process.env.TURNSTILE_SECRET_KEY) {
+  const hasTurnstileSiteKey = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim());
+  const hasTurnstileSecret = Boolean(process.env.TURNSTILE_SECRET_KEY?.trim());
+  const turnstileEnabled = hasTurnstileSiteKey || hasTurnstileSecret;
+
+  if (turnstileEnabled) {
+    const hostnames = configuredTurnstileHostnames();
+    if (!hasTurnstileSiteKey || !hasTurnstileSecret || hostnames.size === 0) {
+      console.error('[turnstile] Both keys and TURNSTILE_HOSTNAMES must be configured together.');
+      return json({ success: false, message: 'The security check is temporarily unavailable.' }, 503);
+    }
+
     const cfTurnstileResponse = typeof body.cfTurnstileResponse === 'string' ? body.cfTurnstileResponse : '';
     if (!cfTurnstileResponse) {
       return json({ success: false, message: 'Captcha verification failed' }, 400);
     }
-    const result = await verifyTurnstile(cfTurnstileResponse, ip);
-    if (!result.success) {
+    const verified = await verifyTurnstile(cfTurnstileResponse, ip, hostnames);
+    if (!verified) {
       return json({ success: false, message: 'Captcha verification failed' }, 400);
     }
   }

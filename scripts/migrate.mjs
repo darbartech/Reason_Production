@@ -5,6 +5,30 @@ import { getPool, assertConfigured } from './db-tool.mjs';
 const SQL = `
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
+CREATE TABLE IF NOT EXISTS team_members (
+  slug text PRIMARY KEY,
+  name text NOT NULL,
+  role text NOT NULL,
+  bio text NOT NULL DEFAULT '',
+  photo text,
+  specialisations text[] NOT NULL DEFAULT '{}',
+  languages text[] NOT NULL DEFAULT '{}',
+  qualifications text[] NOT NULL DEFAULT '{}',
+  active boolean NOT NULL DEFAULT true,
+  sort_order integer NOT NULL DEFAULT 0,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+INSERT INTO team_members (slug,name,role,photo,sort_order) VALUES
+ ('rudesh-khadgi','Rudesh Khadgi','Chief Executive Officer','team-rudesh',0),
+ ('roji-barnawa','Roji Barnawa','Head of Operations','team-roji',1),
+ ('rajesh-poudel','Rajesh Poudel','Senior Visa Officer','team-rajesh',2),
+ ('anita-shrestha','Anita Shrestha','Lead IELTS Trainer','team-anita',3),
+ ('suman-thapa','Suman Thapa','Content Writer','team-suman',4)
+ON CONFLICT (slug) DO NOTHING;
+
+ALTER TABLE team_members ADD COLUMN IF NOT EXISTS photo_url text;
+
 CREATE TABLE IF NOT EXISTS users (
   id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   email         text NOT NULL,

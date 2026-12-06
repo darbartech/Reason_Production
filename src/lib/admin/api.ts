@@ -162,7 +162,7 @@ export function clearCsrfToken() {
 }
 
 export function goToLogin() {
-  if (typeof window !== "undefined") window.location.replace("/admin/login");
+  if (typeof window !== "undefined") window.location.replace("/reasons_portal/admin_1593/login");
 }
 
 export async function api<T>(

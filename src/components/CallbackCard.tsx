@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Loader2, MessageCircle } from "lucide-react";
 import { PREFERRED_DESTINATIONS, STUDY_LEVELS } from "@/lib/validations/enquiry";
 import { notifyOfficeByEmail } from "@/lib/enquiry-notify";
 import { whatsappLink } from "@/lib/company";
+import TurnstileWidget, { TURNSTILE_SITE_KEY } from "@/components/TurnstileWidget";
 
 type Props = {
   defaultDestination?: (typeof PREFERRED_DESTINATIONS)[number];
@@ -24,6 +25,8 @@ export default function CallbackCard({ defaultDestination, compact }: Props) {
   const [studyLevel, setStudyLevel] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [success, setSuccess] = useState<{ leadNumber?: string; phone: string } | null>(null);
 
   useEffect(() => {
@@ -59,6 +62,10 @@ export default function CallbackCard({ defaultDestination, compact }: Props) {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate() || submitting) return;
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setErrors({ form: "Please complete the security check, then submit again." });
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -74,6 +81,7 @@ export default function CallbackCard({ defaultDestination, compact }: Props) {
           sourcePage: window.location.pathname,
           referrer: document.referrer || undefined,
           submittedAt: new Date().toISOString(),
+          ...(turnstileToken ? { cfTurnstileResponse: turnstileToken } : {}),
         }),
       });
 
@@ -105,14 +113,21 @@ export default function CallbackCard({ defaultDestination, compact }: Props) {
         setStudyLevel("");
         setErrors({});
         setSuccess({ leadNumber: result.leadNumber, phone: submittedPhone });
+        resetTurnstile();
       } else {
+        resetTurnstile();
         setErrors({ form: result.message || "Something went wrong. Please try again." });
       }
     } catch {
+      resetTurnstile();
       setErrors({ form: "Something went wrong. Please try again later." });
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const resetTurnstile = () => {
+    if (TURNSTILE_SITE_KEY) setTurnstileResetKey((key) => key + 1);
   };
 
   const inputClass =
@@ -267,6 +282,10 @@ export default function CallbackCard({ defaultDestination, compact }: Props) {
             </p>
           )}
         </div>
+      </div>
+
+      <div className="mt-5">
+        <TurnstileWidget action="enquiry" onToken={setTurnstileToken} resetKey={turnstileResetKey} />
       </div>
 
       <button

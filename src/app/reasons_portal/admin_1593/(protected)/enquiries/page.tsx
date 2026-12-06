@@ -51,7 +51,7 @@ export default function AdminEnquiriesPage() {
   useEffect(() => {
     if (!filters) return;
     const q = toQuery(filters, page);
-    window.history.replaceState(null, "", `/admin/enquiries${q ? `?${q}` : ""}`);
+    window.history.replaceState(null, "", `/reasons_portal/admin_1593/enquiries${q ? `?${q}` : ""}`);
     const mine = ++reqId.current;
     // This effect starts a debounced request and reflects its pending state.
     // eslint-disable-next-line react-hooks/set-state-in-effect

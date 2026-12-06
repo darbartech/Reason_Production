@@ -39,9 +39,9 @@ const ADMIN_CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  "img-src 'self' data: https://res.cloudinary.com",
   "font-src 'self' data:",
-  "connect-src 'self'",
+  "connect-src 'self' https://api.cloudinary.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -82,14 +82,14 @@ const nextConfig = {
         ],
       },
       {
-        source: "/admin",
+        source: "/reasons_portal/admin_1593",
         headers: [
           { key: ADMIN_HEADER_KEY, value: ADMIN_HEADER_VALUE },
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
       {
-        source: "/admin/:path*",
+        source: "/reasons_portal/admin_1593/:path*",
         headers: [
           { key: ADMIN_HEADER_KEY, value: ADMIN_HEADER_VALUE },
           { key: "X-Robots-Tag", value: "noindex, nofollow" },

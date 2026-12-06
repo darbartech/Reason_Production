@@ -1,10 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import Photo from "@/components/Photo";
 import SectionHeader from "@/components/SectionHeader";
 import { company, licenceLine } from "@/lib/company";
-import { team } from "@/content/team";
+import { query } from "@/lib/server/db";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -24,8 +25,11 @@ const workPoints = [
   "Sources you can check. Every country guide links to the official page behind each rule.",
 ];
 
-const AboutPage = () => {
+const AboutPage = async () => {
   const licence = licenceLine();
+  const { rows: team } = await query<{ slug: string; name: string; role: string; bio: string; photo: string | null; photoUrl: string | null; languages: string[]; specialisations: string[]; qualifications: string[] }>(
+    `SELECT slug, name, role, bio, photo, photo_url AS "photoUrl", languages, specialisations, qualifications FROM team_members WHERE active=true ORDER BY sort_order, name`
+  );
   const facts = [
     { label: "Legal name", value: company.legalName },
     ...(licence ? [{ label: "Licence", value: licence }] : []),
@@ -137,13 +141,22 @@ const AboutPage = () => {
           />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((member) => (
-              <li key={member.slug} className="rounded-2xl border border-line bg-white p-6">
+              <li key={member.slug} className="overflow-hidden rounded-2xl border border-line bg-white">
+                {member.photoUrl ? (
+                  <div className="relative aspect-[4/3]">
+                    <Image src={member.photoUrl} alt={`Portrait of ${member.name}`} fill unoptimized sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
+                  </div>
+                ) : member.photo ? (
+                  <Photo name={member.photo} alt={`Portrait of ${member.name}`} widths={[640]} sizes="(min-width: 1024px) 30vw, 100vw" ratio="aspect-[4/3]" />
+                ) : null}
+                <div className="p-6">
                 <h3 className="text-primary">{member.name}</h3>
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">{member.role}</p>
                 {member.languages && member.languages.length > 0 && (
                   <p className="mt-3 text-sm text-muted">Languages: {member.languages.join(", ")}</p>
                 )}
                 {member.bio && <p className="mt-3 text-sm leading-relaxed text-muted">{member.bio}</p>}
+                </div>
               </li>
             ))}
           </ul>

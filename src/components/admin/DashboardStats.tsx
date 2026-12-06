@@ -19,7 +19,7 @@ export default function DashboardStats({ stats }: { stats: Stats }) {
     {
       label: "New Leads",
       value: stats.newLeads,
-      href: "/admin/enquiries?status=NEW",
+      href: "/reasons_portal/admin_1593/enquiries?status=NEW",
       icon: UserPlus,
       color: "text-blue-600 bg-blue-50 border-blue-100",
       pill: "Awaiting Action",
@@ -28,7 +28,7 @@ export default function DashboardStats({ stats }: { stats: Stats }) {
     {
       label: "Follow-ups Due",
       value: stats.followUpsDue,
-      href: "/admin/enquiries?followUp=due",
+      href: "/reasons_portal/admin_1593/enquiries?followUp=due",
       icon: Clock,
       color: "text-amber-600 bg-amber-50 border-amber-100",
       pill: "High Priority",
@@ -37,7 +37,7 @@ export default function DashboardStats({ stats }: { stats: Stats }) {
     {
       label: "Total Enquiries",
       value: stats.total,
-      href: "/admin/enquiries",
+      href: "/reasons_portal/admin_1593/enquiries",
       icon: Users,
       color: "text-indigo-600 bg-indigo-50 border-indigo-100",
       pill: "All Time",
@@ -46,7 +46,7 @@ export default function DashboardStats({ stats }: { stats: Stats }) {
     {
       label: "This Month",
       value: stats.thisMonth,
-      href: `/admin/enquiries?dateFrom=${nepalMonthStart()}`,
+      href: `/reasons_portal/admin_1593/enquiries?dateFrom=${nepalMonthStart()}`,
       icon: Calendar,
       color: "text-emerald-600 bg-emerald-50 border-emerald-100",
       pill: "Current Month",
@@ -65,7 +65,7 @@ export default function DashboardStats({ stats }: { stats: Stats }) {
         {
           label: "Today's Follow-ups",
           value: stats.dueToday,
-          href: "/admin/enquiries?followUp=today",
+          href: "/reasons_portal/admin_1593/enquiries?followUp=today",
           icon: CalendarClock,
           color: "text-blue-600 bg-blue-50",
           statusColor: "text-slate-900",
@@ -73,7 +73,7 @@ export default function DashboardStats({ stats }: { stats: Stats }) {
         {
           label: "Overdue Follow-ups",
           value: stats.overdue,
-          href: "/admin/enquiries?followUp=overdue",
+          href: "/reasons_portal/admin_1593/enquiries?followUp=overdue",
           icon: AlertTriangle,
           color: "text-rose-600 bg-rose-50",
           statusColor: Number(stats.overdue) > 0 ? "text-rose-600" : "text-slate-900",
@@ -83,7 +83,7 @@ export default function DashboardStats({ stats }: { stats: Stats }) {
         {
           label: "Upcoming (7 Days)",
           value: stats.upcomingNext7,
-          href: "/admin/enquiries?followUp=upcoming",
+          href: "/reasons_portal/admin_1593/enquiries?followUp=upcoming",
           icon: Clock,
           color: "text-sky-600 bg-sky-50",
           statusColor: "text-slate-900",
@@ -91,7 +91,7 @@ export default function DashboardStats({ stats }: { stats: Stats }) {
         {
           label: "Unscheduled",
           value: stats.noFollowup,
-          href: "/admin/enquiries?followUp=none",
+          href: "/reasons_portal/admin_1593/enquiries?followUp=none",
           icon: HelpCircle,
           color: "text-slate-600 bg-slate-100",
           statusColor: "text-slate-900",

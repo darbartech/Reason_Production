@@ -35,7 +35,7 @@ export default function AdminLoginPage() {
       });
 
       setCsrfToken(result.csrfToken);
-      router.replace("/admin");
+      router.replace("/reasons_portal/admin_1593");
     } catch (err) {
       setError((err as ApiError).message);
       setBusy(false);

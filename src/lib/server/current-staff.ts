@@ -13,7 +13,7 @@ export const currentStaffUser = cache(async (): Promise<StaffUser | null> => {
 export async function requireStaffUser(): Promise<StaffUser> {
   const user = await currentStaffUser();
   if (!user) {
-    redirect('/admin/login');
+    redirect('/reasons_portal/admin_1593/login');
     throw new Error('Unauthorized');
   }
   return user;
@@ -22,7 +22,7 @@ export async function requireStaffUser(): Promise<StaffUser> {
 export async function requireAdminStaff(): Promise<StaffUser> {
   const user = await requireStaffUser();
   if (user.role !== 'ADMIN') {
-    redirect('/admin');
+    redirect('/reasons_portal/admin_1593');
     throw new Error('Forbidden');
   }
   return user;

@@ -2,25 +2,26 @@
 
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { LayoutDashboard, Users, UserCog, ShieldCheck, ExternalLink } from "lucide-react";
+import { LayoutDashboard, Users, UserCog, ShieldCheck, ExternalLink, ContactRound } from "lucide-react";
 import { Role } from "@/lib/admin/api";
 
 const ITEMS = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard, adminOnly: false },
-  { href: "/admin/enquiries", label: "Enquiries", icon: Users, adminOnly: false },
-  { href: "/admin/users", label: "Staff & Users", icon: UserCog, adminOnly: true },
+  { href: "/reasons_portal/admin_1593", label: "Dashboard", icon: LayoutDashboard, adminOnly: false },
+  { href: "/reasons_portal/admin_1593/enquiries", label: "Enquiries", icon: Users, adminOnly: false },
+  { href: "/reasons_portal/admin_1593/team", label: "Teams", icon: ContactRound, adminOnly: true },
+  { href: "/reasons_portal/admin_1593/users", label: "Staff & Users", icon: UserCog, adminOnly: true },
 ];
 
 export default function AdminSidebar({ role }: { role: Role }) {
   const pathname = (usePathname() || "").replace(/\/$/, "");
-  const active = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
+  const active = (href: string) => (href === "/reasons_portal/admin_1593" ? pathname === "/reasons_portal/admin_1593" : pathname.startsWith(href));
   const items = ITEMS.filter((i) => !i.adminOnly || role === "ADMIN");
 
   return (
     <aside className="bg-slate-900 text-white md:w-64 md:min-h-screen md:fixed md:inset-y-0 md:left-0 flex md:flex-col border-r border-slate-800/80 z-30 shadow-xl">
       {/* Top Branding */}
       <div className="flex items-center justify-between px-5 h-16 border-b border-slate-800">
-        <a href="/admin" className="flex items-center gap-3 group">
+        <a href="/reasons_portal/admin_1593" className="flex items-center gap-3 group">
           <div className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center p-1.5 border border-white/15">
             <Image
               src="/logo/favicon-32.png"

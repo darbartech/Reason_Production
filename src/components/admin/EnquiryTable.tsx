@@ -41,7 +41,7 @@ export default function EnquiryTable({ rows, emptyText }: { rows: Enquiry[]; emp
                   {/* Lead Number */}
                   <td className="px-4 py-3.5 whitespace-nowrap">
                     <a
-                      href={`/admin/enquiries/${r.id}`}
+                      href={`/reasons_portal/admin_1593/enquiries/${r.id}`}
                       className="inline-flex items-center gap-1 font-mono text-xs font-bold text-blue-600 bg-blue-50/70 hover:bg-blue-100/80 px-2 py-1 rounded-md border border-blue-200 transition-colors"
                     >
                       {r.leadNumber}
@@ -53,7 +53,7 @@ export default function EnquiryTable({ rows, emptyText }: { rows: Enquiry[]; emp
                   <td className="px-4 py-3.5">
                     <div className="flex flex-col">
                       <a
-                        href={`/admin/enquiries/${r.id}`}
+                        href={`/reasons_portal/admin_1593/enquiries/${r.id}`}
                         className="font-semibold text-slate-900 hover:text-blue-600 transition-colors whitespace-nowrap"
                       >
                         {r.fullName}

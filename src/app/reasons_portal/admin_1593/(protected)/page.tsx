@@ -84,7 +84,7 @@ export default function AdminDashboardPage() {
                   </span>
                 </div>
                 <Link
-                  href="/admin/enquiries?followUp=due"
+                  href="/reasons_portal/admin_1593/enquiries?followUp=due"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors"
                 >
                   <span>View all follow-ups</span>
@@ -113,7 +113,7 @@ export default function AdminDashboardPage() {
                           <tr key={r.id} className="hover:bg-slate-50/70 transition-colors">
                             <td className="px-4 py-3 whitespace-nowrap">
                               <a
-                                href={`/admin/enquiries/${r.id}`}
+                                href={`/reasons_portal/admin_1593/enquiries/${r.id}`}
                                 className="font-mono text-xs font-bold text-blue-600 hover:underline bg-blue-50/60 px-2 py-0.5 rounded border border-blue-200/60"
                               >
                                 {r.leadNumber}
@@ -121,7 +121,7 @@ export default function AdminDashboardPage() {
                             </td>
                             <td className="px-4 py-3">
                               <a
-                                href={`/admin/enquiries/${r.id}`}
+                                href={`/reasons_portal/admin_1593/enquiries/${r.id}`}
                                 className="font-semibold text-slate-900 hover:text-blue-600 transition-colors"
                               >
                                 {r.fullName}
@@ -168,7 +168,7 @@ export default function AdminDashboardPage() {
                 <span className="text-xs text-slate-500">Latest submissions</span>
               </div>
               <Link
-                href="/admin/enquiries"
+                href="/reasons_portal/admin_1593/enquiries"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors"
               >
                 <span>View all enquiries</span>

@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 
 // Routes that render on their own, without the public-site chrome.
-// /admin — staff screens; /enquiry — standalone logo + form landing page.
-const BARE_ROUTES = ["/admin", "/enquiry"];
+// /reasons_portal/admin_1593 — staff screens; /enquiry — standalone logo + form landing page.
+const BARE_ROUTES = ["/reasons_portal/admin_1593", "/enquiry"];
 
 export default function PublicOnly({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

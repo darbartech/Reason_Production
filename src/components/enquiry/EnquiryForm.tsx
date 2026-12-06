@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Script from "next/script";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -17,31 +16,12 @@ import PersonalStudyStep from "./PersonalStudyStep";
 import { takeHandoff } from "@/lib/callback-handoff";
 import { takeQuizHandoff } from "@/lib/quiz-handoff";
 import { notifyOfficeByEmail } from "@/lib/enquiry-notify";
+import TurnstileWidget, { TURNSTILE_SITE_KEY } from "@/components/TurnstileWidget";
 
 interface EnquiryFormProps {
   sourcePage?: string;
 }
 
-type TurnstileApi = {
-  render: (
-    el: HTMLElement,
-    options: {
-      sitekey: string;
-      callback?: (token: string) => void;
-      "error-callback"?: () => void;
-      "expired-callback"?: () => void;
-    }
-  ) => string;
-  reset: (widgetId?: string) => void;
-};
-
-declare global {
-  interface Window {
-    turnstile?: TurnstileApi;
-  }
-}
-
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 const UTM_KEYS = [
   ["utm_source", "utmSource"],
@@ -69,9 +49,8 @@ const EnquiryForm = ({ sourcePage: propSource }: EnquiryFormProps) => {
   const router = useRouter();
   const [meta, setMeta] = useState<Partial<EnquiryFormData>>({});
   const [turnstileToken, setTurnstileToken] = useState("");
-  const [turnstileReady, setTurnstileReady] = useState(false);
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [submitAttempted, setSubmitAttempted] = useState(false);
-  const turnstileRef = useRef<HTMLDivElement>(null);
 
   const {
     register,
@@ -120,18 +99,6 @@ const EnquiryForm = ({ sourcePage: propSource }: EnquiryFormProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [propSource]);
 
-  useEffect(() => {
-    if (!TURNSTILE_SITE_KEY || !turnstileReady) return;
-    const el = turnstileRef.current;
-    if (!el || !window.turnstile) return;
-    el.replaceChildren();
-    window.turnstile.render(el, {
-      sitekey: TURNSTILE_SITE_KEY,
-      callback: (token) => setTurnstileToken(token),
-      "error-callback": () => setTurnstileToken(""),
-      "expired-callback": () => setTurnstileToken(""),
-    });
-  }, [turnstileReady]);
 
   const focusFirstError = () => {
     requestAnimationFrame(() => {
@@ -174,11 +141,17 @@ const EnquiryForm = ({ sourcePage: propSource }: EnquiryFormProps) => {
         const reference = result.leadNumber ? `?ref=${encodeURIComponent(result.leadNumber)}` : "";
         router.push(`/thank-you${reference}`);
       } else {
+        resetTurnstile();
         toast.error(result.message || "Something went wrong. Please try again.");
       }
     } catch {
+      resetTurnstile();
       toast.error("Something went wrong. Please try again later.");
     }
+  };
+
+  const resetTurnstile = () => {
+    if (TURNSTILE_SITE_KEY) setTurnstileResetKey((key) => key + 1);
   };
 
   const onInvalid = () => {
@@ -192,13 +165,6 @@ const EnquiryForm = ({ sourcePage: propSource }: EnquiryFormProps) => {
 
   return (
     <div className="relative">
-      {TURNSTILE_SITE_KEY && (
-        <Script
-          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-          strategy="afterInteractive"
-          onLoad={() => setTurnstileReady(true)}
-        />
-      )}
 
       <div className="mb-6">
         <h3 className="text-primary">Tell us about you</h3>
@@ -250,9 +216,7 @@ const EnquiryForm = ({ sourcePage: propSource }: EnquiryFormProps) => {
 
         <PersonalStudyStep register={register} errors={errors} />
 
-        {TURNSTILE_SITE_KEY && (
-          <div ref={turnstileRef} className="flex justify-center pt-2" />
-        )}
+        <TurnstileWidget action="enquiry" onToken={setTurnstileToken} resetKey={turnstileResetKey} />
 
         <div className="flex justify-end pt-4">
           <button

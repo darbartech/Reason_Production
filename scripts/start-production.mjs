@@ -38,7 +38,7 @@ console.log('\n======================================================');
 console.log('🚀 REASONS EDUCATION — PRODUCTION SYSTEM READY');
 console.log('======================================================');
 console.log(`🌐 Server & Frontend: http://${host === '0.0.0.0' ? 'localhost' : host}:${port}`);
-console.log(`🔒 Admin Dashboard:  http://${host === '0.0.0.0' ? 'localhost' : host}:${port}/admin`);
+console.log(`🔒 Admin Dashboard:  http://${host === '0.0.0.0' ? 'localhost' : host}:${port}/reasons_portal/admin_1593`);
 console.log(`❤️  Health Probe:     http://${host === '0.0.0.0' ? 'localhost' : host}:${port}/healthz`);
 console.log(`⏱️  Environment:      ${process.env.NODE_ENV || 'production'}`);
 console.log('======================================================\n');

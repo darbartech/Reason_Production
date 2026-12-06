@@ -68,7 +68,7 @@ export default function EnquiryDetail() {
     return (
       <div className={`${card} p-8 text-center`}>
         <div className="text-sm text-primary mb-4">{error}</div>
-        <Link href="/admin/enquiries" className="text-sm font-medium text-accent hover:underline">Back to enquiries</Link>
+        <Link href="/reasons_portal/admin_1593/enquiries" className="text-sm font-medium text-accent hover:underline">Back to enquiries</Link>
       </div>
     );
   }
@@ -117,7 +117,7 @@ export default function EnquiryDetail() {
 
   return (
     <div className="space-y-4">
-      <Link href="/admin/enquiries" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+      <Link href="/reasons_portal/admin_1593/enquiries" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
         <ArrowLeft size={14} /> All enquiries
       </Link>
 
