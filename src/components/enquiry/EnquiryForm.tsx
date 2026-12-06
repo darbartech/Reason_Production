@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
@@ -65,6 +66,7 @@ const captureUtm = () => {
 };
 
 const EnquiryForm = ({ sourcePage: propSource }: EnquiryFormProps) => {
+  const router = useRouter();
   const [meta, setMeta] = useState<Partial<EnquiryFormData>>({});
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileReady, setTurnstileReady] = useState(false);
@@ -170,7 +172,7 @@ const EnquiryForm = ({ sourcePage: propSource }: EnquiryFormProps) => {
         await notifyOfficeByEmail(data, result.leadNumber);
         // The thank-you page carries the lead number so the student can quote it.
         const reference = result.leadNumber ? `?ref=${encodeURIComponent(result.leadNumber)}` : "";
-        window.location.assign(`/thank-you${reference}`);
+        router.push(`/thank-you${reference}`);
       } else {
         toast.error(result.message || "Something went wrong. Please try again.");
       }

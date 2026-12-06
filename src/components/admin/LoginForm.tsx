@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { api, ApiError, setCsrfToken } from "@/lib/admin/api";
 import { Lock, Mail, ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function AdminLoginPage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +35,7 @@ export default function AdminLoginPage() {
       });
 
       setCsrfToken(result.csrfToken);
-      window.location.assign("/admin");
+      router.replace("/admin");
     } catch (err) {
       setError((err as ApiError).message);
       setBusy(false);

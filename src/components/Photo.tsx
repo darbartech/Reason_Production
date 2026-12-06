@@ -28,7 +28,6 @@ export default function Photo({
     <picture>
       <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
       <source type="image/webp" srcSet={set("webp")} sizes={sizes} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`/images/photos/${name}-${largest}.webp`}
         alt={alt}
